@@ -185,7 +185,7 @@ data:
     *
     * Default option is set to true
     */
-    "showSettingsInAdminPage": "${SHOW_SETTINGS_IN_ADMIN_PAGE:true}",
+    "showSettingsInAdminPage": "${SHOW_SETTINGS_IN_ADMIN_PAGE:false}",
 
     /*
     * Settings for cleanup of pads
@@ -200,7 +200,7 @@ data:
         The default value is sso
         If you want to use the old authentication system, change this to apikey
     */
-    "authenticationMethod": "${AUTHENTICATION_METHOD:sso}",
+    "authenticationMethod": "${AUTHENTICATION_METHOD:apikey}",
 
     /*
     * Node native SSL support
@@ -244,6 +244,7 @@ data:
     * For a complete list of the supported drivers, please refer to:
     * https://www.npmjs.com/package/ueberdb2
     * We could also use a connection string like this in the dbSettings: "connectionString": "${DB_URL:undefined}"
+    * Hier prüfen ob wir ssl auf true setzen können da wir eine managedDB nutzen
     */
 
     "dbType": "${DB_TYPE:dirty}",
@@ -320,7 +321,7 @@ data:
     * If this option is enabled, a user must have a session to access pads.
     * This effectively allows only group pads to be accessed.
     */
-    "requireSession": "${REQUIRE_SESSION:false}",
+    "requireSession": "${REQUIRE_SESSION:true}",
 
     /*
     * Users may edit pads but not create new ones.
@@ -374,12 +375,12 @@ data:
     *
     * Note: "/admin" always requires authentication.
     */
-    "requireAuthentication": "${REQUIRE_AUTHENTICATION:false}",
+    "requireAuthentication": "${REQUIRE_AUTHENTICATION:true}",
 
     /*
     * Require authorization by a module, or a user with is_admin set, see below.
     */
-    "requireAuthorization": "${REQUIRE_AUTHORIZATION:false}",
+    "requireAuthorization": "${REQUIRE_AUTHORIZATION:true}",
 
     /*
     * When you use NGINX or another proxy/load-balancer set this to true.
@@ -390,7 +391,7 @@ data:
     * The other effect will be that the logs will contain the real client's IP,
     * instead of the reverse proxy's IP.
     */
-    "trustProxy": "${TRUST_PROXY:false}",
+    "trustProxy": "${TRUST_PROXY:true}",
 
     /*
     * Settings controlling the session cookie issued by Etherpad.
@@ -411,7 +412,7 @@ data:
         * null, or by disabling session expiration (see sessionLifetime).
         */
         // 86400000 = 1d * 24h/d * 60m/h * 60s/m * 1000ms/s
-        "keyRotationInterval": "${COOKIE_KEY_ROTATION_INTERVAL:86400000}",
+        "keyRotationInterval": "${COOKIE_KEY_ROTATION_INTERVAL:3600000}",
 
         /*
         * Value of the SameSite cookie property. "Lax" is recommended unless
@@ -451,7 +452,7 @@ data:
         * kept in the database forever.
         */
         // 864000000 = 10d * 24h/d * 60m/h * 60s/m * 1000ms/s
-        "sessionLifetime": "${COOKIE_SESSION_LIFETIME:864000000}",
+        "sessionLifetime": "${COOKIE_SESSION_LIFETIME:28800000}",
 
         /*
         * How long (in milliseconds) before the expiration time of an active user's
@@ -470,11 +471,12 @@ data:
         * this to null.
         */
         // 86400000 = 1d * 24h/d * 60m/h * 60s/m * 1000ms/s
-        "sessionRefreshInterval": "${COOKIE_SESSION_REFRESH_INTERVAL:86400000}"
+        "sessionRefreshInterval": "${COOKIE_SESSION_REFRESH_INTERVAL:300000}"
     },
 
     /*
     * Privacy: disable IP logging
+    * To be decided
     */
     "disableIPlogging": "${DISABLE_IP_LOGGING:false}",
 
@@ -640,7 +642,7 @@ data:
         "duration": "${COMMIT_RATE_LIMIT_DURATION:1}",
 
         // maximum number of changes per IP to allow during the rate limit window
-        "points": "${COMMIT_RATE_LIMIT_POINTS:10}"
+        "points": "${COMMIT_RATE_LIMIT_POINTS:5}"
     },
 
     /*
@@ -696,15 +698,15 @@ data:
         "issuer": "${SSO_ISSUER:http://localhost:9001}",
         "clients": [
             {
-            "client_id": "${ADMIN_CLIENT:admin_client}",
-            "client_secret": "${ADMIN_SECRET:admin}",
+            "client_id": "${ADMIN_CLIENT:undefined}",
+            "client_secret": "${ADMIN_SECRET:undefined}",
             "grant_types": ["authorization_code"],
             "response_types": ["code"],
             "redirect_uris": ["${ADMIN_REDIRECT:http://localhost:9001/admin/}"]
             },
             {
-            "client_id": "${USER_CLIENT:user_client}",
-            "client_secret": "${USER_SECRET:user}",
+            "client_id": "${USER_CLIENT:undefined}",
+            "client_secret": "${USER_SECRET:undefined}",
             "grant_types": ["authorization_code"],
             "response_types": ["code"],
             "redirect_uris": ["${USER_REDIRECT:http://localhost:9001/}"]

@@ -1,0 +1,21 @@
+{{- if .Values.ingress.ingressRoute.enabled }}
+{{- $route := .Values.ingress.ingressRoute }}
+{{- $methods := required "ingress.ingressRoute.methodsAllowed must not be empty" $route.methodsAllowed }}
+{{- $methodRules := list }}
+{{- range $methods }}
+  {{- $methodRules = append $methodRules (printf "Method(`%s`)" .) }}
+{{- end }}
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: {{ include "etherpad.fullname" . }}-http-methods
+  labels:
+    {{- include "etherpad.labels" . | nindent 4 }}
+spec:
+  routes:
+    - match: {{ printf "Host(`%s`) && (%s)" (required "ingress.ingressRoute.host is required" $route.host) (join " || " $methodRules) | quote }}
+      kind: Rule
+      services:
+        - name: {{ include "etherpad.fullname" . }}
+          port: {{ .Values.service.port }}
+{{- end }}

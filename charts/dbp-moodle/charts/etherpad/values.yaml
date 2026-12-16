@@ -53,6 +53,11 @@ ingress:
   #         config:
   #           rate: "1000"
   middlewares: []
+  # The ingressRoute is used to restrict HTTP methods for the Etherpad service.
+  ingressRoute:
+    enabled: false
+    host: ""
+    methodsAllowed: ["GET", "POST"]
   # -- API version used for the generated Middleware resources. Can be overridden per middleware
   # -- entry by setting `apiVersion` on the entry.
   middlewareApiVersion: traefik.io/v1alpha1
