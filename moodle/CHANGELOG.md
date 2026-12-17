@@ -1,3 +1,8 @@
+## [4.5.15-fpm-trixie-8.2.37-dbp1]
+### Changes
+- **OPS-13526** Security Patches
+  - Updates PHP
+
 ## [4.5.15-fpm-trixie-8.2.36-dbp1]
 ### Changes
 - **DBP-2655** Security Patches
