@@ -118,7 +118,7 @@ The Chart can be deployed without any modification but it is advised to set own 
 | clamav.hpa.enabled | bool | `false` |  |
 | clamav.image.pullPolicy | string | `"IfNotPresent"` |  |
 | clamav.image.repository | string | `"clamav/clamav"` |  |
-| clamav.image.tag | string | `"1.5.4"` |  |
+| clamav.image.tag | string | `"1.5.5"` |  |
 | clamav.kind | string | `"StatefulSet"` |  |
 | clamav.podSecurityContext.fsGroup | int | `1001` |  |
 | clamav.podSecurityContext.runAsGroup | int | `1001` |  |
