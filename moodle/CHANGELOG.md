@@ -1,3 +1,8 @@
+## [4.5.17-fpm-trixie-8.2.37-dbp1]
+### Changes
+- **OPS-13152** Update Moodle
+  - Updates Moodle from 4.5.15 to 4.5.17
+
 ## [4.5.15-fpm-trixie-8.2.37-dbp1]
 ### Changes
 - **OPS-13526** Security Patches
